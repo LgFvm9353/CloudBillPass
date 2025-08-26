@@ -95,7 +95,7 @@ npm install
 
 1. 创建 MySQL 数据库
 ```sql
-CREATE DATABASE zhangben CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE cloudbill CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 2. 配置数据库连接
@@ -105,7 +105,7 @@ config.sequelize = {
   dialect: 'mysql',
   host: '127.0.0.1',
   port: 3306,
-  database: 'zhangben',
+  database: 'cloudbill',
   username: 'your_username',
   password: 'your_password',
 };

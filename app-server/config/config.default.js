@@ -34,9 +34,9 @@ module.exports = appInfo => {
     dialect:'mysql',
     host:'localhost',
     port:3306,
-    database:'zhangben',
+    database:'cloudbill',
     username:'root',
-    password:'1234',
+    password:'123456',
     timezone: '+08:00', // 强制使用东八区时区
     define:{
         timestamps: false,  // 禁用自动时间戳

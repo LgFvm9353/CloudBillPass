@@ -5,6 +5,10 @@ import axios from '@/utils/axios';
 export const login=async(username,password)=>
     await axios.post('/login',{username,password})
 
+// 添加注册接口
+export const register=async(username,password)=>
+    await axios.post('/register',{username,password})
+
 export const uploadAvatar= async()=>{
     return await axios.post('/upload')
 }

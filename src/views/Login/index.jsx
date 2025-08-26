@@ -5,7 +5,6 @@ import React,{
     useRef,
 } from 'react';
 import { useNavigate } from 'react-router-dom';
-//代码风格要介绍 写注释 驼峰命名 函数式编程 封装 模块化 伪代码
 import{
     Cell,
     Input,
@@ -16,7 +15,7 @@ import{
 import s from './style.module.less'
 import cx from 'classnames'
 import CustomIcon from'@/components/CustomIcon'
-import {login} from '@/api'
+import {login, register} from '@/api' // 添加register导入
 import useAuthStore from '@/store/useAuthStore';
 
 const Login=()=>{ 
@@ -24,6 +23,7 @@ const Login=()=>{
     const [type,setType]=useState('login');
     const [username,setUsername]=useState('');
     const [password,setPassword]=useState('');
+    const [confirmPassword,setConfirmPassword]=useState(''); // 新增确认密码状态
     useEffect(()=>{
         document.title='登录'
     },[])
@@ -36,17 +36,34 @@ const Login=()=>{
             Toast.show('请输入密码');
             return;
         }
+        
+        // 注册时验证确认密码
+        if(type === 'register'){
+            if(!confirmPassword){
+                Toast.show('请确认密码');
+                return;
+            }
+            if(password !== confirmPassword){
+                Toast.show('两次密码输入不一致');
+                return;
+            }
+        }
+        
         try{
             if(type=='login'){
                 const {data}=await login(username,password)
-                // 使用zustand管理登录状态
                 useAuthStore.getState().login({
                   accessToken: data.token,
                   refreshToken: data.refreshToken,
                   user: data.user || null
                 });
-                // 登录成功后跳转
                 navigate('/')
+            } else if(type === 'register') {
+                await register(username,password);
+                Toast.show('注册成功，请登录');
+                setType('login'); // 注册成功后切换到登录
+                setPassword(''); // 清空密码
+                setConfirmPassword(''); // 清空确认密码
             }
         }catch(err){
             Toast.show(err.message);
@@ -82,9 +99,10 @@ const Login=()=>{
                         type=="register"?(<Cell icon={<CustomIcon type="mima"/>}>
                             <Input
                                 clearable
-                                type="text"
+                                type="password"
                                 placeholder="请重复输入密码"
-                                onChange={(value)=>setPassword(value)}
+                                onChange={(value)=>setConfirmPassword(value)} // 修改为confirmPassword
+                                value={confirmPassword}
                             />
                         </Cell>):null
                     }
@@ -101,4 +119,4 @@ const Login=()=>{
         </div>
     )
 }
-export default Login;    
+export default Login;
